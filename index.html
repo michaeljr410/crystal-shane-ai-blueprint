@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crystal & Shane — AI Content Machine Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CRYSTAL & SHANE — AUTUMN-SPRING PALETTE
+       Warm ambers, terracotta, sage, cream, blush
+       ======================================== */
+    :root {
+      --cream: #FDF6EC;
+      --cream-dark: #F5EBDA;
+      --warm-white: #FEFCF8;
+      --terracotta: #C4704B;
+      --terracotta-light: #D4896A;
+      --terracotta-dark: #A85A38;
+      --sage: #8B9E7E;
+      --sage-light: #A8B89D;
+      --sage-dark: #6B7E5E;
+      --amber: #D4A04A;
+      --amber-light: #E8C77B;
+      --amber-glow: #F2D98A;
+      --blush: #E8C4B0;
+      --blush-light: #F2DDD2;
+      --charcoal: #3A3632;
+      --charcoal-light: #5A5550;
+      --charcoal-muted: #7A7570;
+      --spring-green: #7AAE6E;
+      --spring-green-light: #9FC896;
+      --rose: #C97B7B;
+      --lavender: #A89BC4;
+      --sky: #89A8C4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ========== TYPOGRAPHY ========== */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; }
+      to { opacity: 1; max-height: 2000px; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes leafDrift {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 160, 74, 0.1); }
+      50% { box-shadow: 0 0 40px rgba(212, 160, 74, 0.25); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    /* ========== FLOATING LEAVES ========== */
+    .leaf-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      top: -40px;
+      font-size: 1.2rem;
+      animation: leafDrift linear infinite;
+      opacity: 0;
+    }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(253, 246, 236, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(196, 112, 75, 0.1);
+      transition: all 0.4s ease;
+    }
+
+    .nav.scrolled {
+      padding: 0.7rem 2rem;
+      box-shadow: 0 4px 30px rgba(58, 54, 50, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--sage);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--charcoal-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 50%, var(--blush-light) 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 160, 74, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: gentleFloat 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 158, 126, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: gentleFloat 10s ease-in-out infinite 2s;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: linear-gradient(135deg, var(--terracotta-light), var(--amber));
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--charcoal-muted);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-number {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--charcoal-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: gentleFloat 2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--charcoal-muted);
+      opacity: 0.5;
+    }
+
+    /* ========== SECTIONS ========== */
+    .section {
+      position: relative;
+      padding: 6rem 2rem;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--charcoal-muted);
+      max-width: 650px;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    /* Alternating section backgrounds */
+    .section-cream { background: var(--cream); }
+    .section-white { background: var(--warm-white); }
+    .section-blush { background: linear-gradient(180deg, var(--blush-light), var(--cream)); }
+    .section-sage { background: linear-gradient(180deg, rgba(139, 158, 126, 0.06), var(--warm-white)); }
+
+    /* ========== PIPELINE FLOW ========== */
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .pipeline::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--terracotta-light), var(--sage), var(--amber), var(--spring-green));
+      opacity: 0.3;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      position: relative;
+    }
+
+    .pipeline-icon {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .pipeline-icon.terracotta { background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark)); color: white; }
+    .pipeline-icon.sage { background: linear-gradient(135deg, var(--sage), var(--sage-dark)); color: white; }
+    .pipeline-icon.amber { background: linear-gradient(135deg, var(--amber), var(--amber-light)); color: white; }
+    .pipeline-icon.green { background: linear-gradient(135deg, var(--spring-green), var(--sage)); color: white; }
+    .pipeline-icon.rose { background: linear-gradient(135deg, var(--rose), var(--terracotta-light)); color: white; }
+    .pipeline-icon.sky { background: linear-gradient(135deg, var(--sky), var(--lavender)); color: white; }
+
+    .pipeline-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: var(--charcoal);
+    }
+
+    .pipeline-content p {
+      color: var(--charcoal-muted);
+      font-size: 0.95rem;
+    }
+
+    .pipeline-arrow {
+      margin-left: 26px;
+      color: var(--charcoal-muted);
+      opacity: 0.3;
+      font-size: 1.2rem;
+    }
+
+    /* ========== TOOL CARDS ========== */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tool-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(196, 112, 75, 0.08);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--terracotta), var(--amber));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(58, 54, 50, 0.08);
+      border-color: rgba(196, 112, 75, 0.15);
+    }
+
+    .tool-card:hover::before {
+      opacity: 1;
+    }
+
+    .tool-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .tool-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .tool-card-icon.free { background: linear-gradient(135deg, var(--spring-green-light), var(--sage-light)); }
+    .tool-card-icon.paid { background: linear-gradient(135deg, var(--amber-light), var(--amber)); }
+    .tool-card-icon.hybrid { background: linear-gradient(135deg, var(--blush), var(--terracotta-light)); }
+
+    .tool-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .tool-card-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-free { background: rgba(122, 174, 110, 0.15); color: var(--spring-green); }
+    .badge-paid { background: rgba(212, 160, 74, 0.15); color: var(--amber); }
+    .badge-mcp { background: rgba(196, 112, 75, 0.12); color: var(--terracotta); }
+    .badge-api { background: rgba(139, 158, 126, 0.15); color: var(--sage-dark); }
+    .badge-webhook { background: rgba(137, 168, 196, 0.15); color: var(--sky); }
+    .badge-manual { background: rgba(58, 54, 50, 0.08); color: var(--charcoal-muted); }
+
+    .tool-card-desc {
+      color: var(--charcoal-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .tool-card-detail {
+      font-size: 0.85rem;
+      color: var(--charcoal-light);
+      padding: 0.5rem 0;
+      border-top: 1px solid rgba(58, 54, 50, 0.05);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .tool-card-detail strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    /* ========== ACCORDION ========== */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .accordion-item {
+      border: 1px solid rgba(196, 112, 75, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--warm-white);
+      transition: all 0.3s ease;
+    }
+
+    .accordion-item:hover {
+      border-color: rgba(196, 112, 75, 0.2);
+    }
+
+    .accordion-item.open {
+      box-shadow: 0 8px 30px rgba(58, 54, 50, 0.06);
+      border-color: rgba(196, 112, 75, 0.2);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.3s;
+    }
+
+    .accordion-trigger:hover {
+      background: rgba(196, 112, 75, 0.03);
+    }
+
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .accordion-trigger-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .accordion-trigger h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .accordion-trigger .subtitle {
+      font-size: 0.8rem;
+      color: var(--charcoal-muted);
+      font-weight: 400;
+      margin-top: 0.15rem;
+    }
+
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      color: var(--charcoal-muted);
+      flex-shrink: 0;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0 1.5rem;
+    }
+
+    .accordion-item.open .accordion-body {
+      max-height: 3000px;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .accordion-body-inner {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.4s ease 0.1s;
+    }
+
+    .accordion-item.open .accordion-body-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accordion body content styles */
+    .acc-section {
+      margin-bottom: 1.25rem;
+    }
+
+    .acc-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .acc-section h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .acc-section p, .acc-section li {
+      font-size: 0.9rem;
+      color: var(--charcoal-light);
+      line-height: 1.7;
+    }
+
+    .acc-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .acc-section ul li {
+      padding: 0.25rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .acc-section ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .code-block {
+      background: var(--charcoal);
+      color: #E8DFD0;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    .code-block .comment { color: #7A7A6A; }
+    .code-block .keyword { color: var(--amber-light); }
+    .code-block .string { color: var(--spring-green-light); }
+    .code-block .url { color: var(--blush); }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 0.75rem 0;
+    }
+
+    .info-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      background: rgba(139, 158, 126, 0.08);
+      color: var(--charcoal);
+      font-weight: 600;
+      border-radius: 6px 6px 0 0;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-table td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid rgba(58, 54, 50, 0.05);
+      color: var(--charcoal-light);
+    }
+
+    .capability-tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin: 0.1rem;
+    }
+
+    .cap-full { background: rgba(122, 174, 110, 0.15); color: var(--spring-green); }
+    .cap-partial { background: rgba(212, 160, 74, 0.15); color: var(--amber); }
+    .cap-none { background: rgba(201, 123, 123, 0.15); color: var(--rose); }
+
+    /* ========== TASK SEGMENTATION ========== */
+    .task-category {
+      margin-bottom: 2rem;
+    }
+
+    .task-category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .task-category-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-red { background: var(--rose); }
+    .dot-amber { background: var(--amber); }
+    .dot-green { background: var(--spring-green); }
+
+    .task-category h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--warm-white);
+      border-radius: 12px;
+      border: 1px solid rgba(58, 54, 50, 0.05);
+      transition: all 0.3s;
+    }
+
+    .task-item:hover {
+      border-color: rgba(196, 112, 75, 0.12);
+      transform: translateX(4px);
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      font-size: 0.75rem;
+      color: white;
+    }
+
+    .check-human { background: var(--rose); }
+    .check-optional { background: var(--amber); }
+    .check-ai { background: var(--spring-green); }
+
+    .task-item-text h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.15rem;
+    }
+
+    .task-item-text p {
+      font-size: 0.85rem;
+      color: var(--charcoal-muted);
+    }
+
+    /* ========== COST TABLE ========== */
+    .cost-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cost-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(196, 112, 75, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s;
+    }
+
+    .cost-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(58, 54, 50, 0.08);
+    }
+
+    .cost-card.featured {
+      border-color: var(--terracotta-light);
+      background: linear-gradient(180deg, var(--warm-white), rgba(232, 196, 176, 0.1));
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    .cost-card-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.5rem;
+    }
+
+    .cost-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .cost-card-period {
+      font-size: 0.85rem;
+      color: var(--charcoal-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .cost-card ul {
+      list-style: none;
+      text-align: left;
+      padding: 0;
+    }
+
+    .cost-card ul li {
+      padding: 0.4rem 0;
+      font-size: 0.88rem;
+      color: var(--charcoal-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cost-card ul li::before {
+      content: '✓';
+      color: var(--spring-green);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* ========== SKILL SPECS ========== */
+    .skill-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(196, 112, 75, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(196, 112, 75, 0.2);
+      box-shadow: 0 8px 25px rgba(58, 54, 50, 0.06);
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--terracotta);
+    }
+
+    .skill-desc {
+      font-size: 0.9rem;
+      color: var(--charcoal-muted);
+      margin-bottom: 1rem;
+    }
+
+    .skill-triggers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-trigger-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: rgba(139, 158, 126, 0.1);
+      color: var(--sage-dark);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ========== SETUP STEPS ========== */
+    .setup-timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .setup-timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--terracotta), var(--sage), var(--amber));
+      opacity: 0.2;
+    }
+
+    .setup-step {
+      position: relative;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--warm-white);
+      border-radius: 14px;
+      border: 1px solid rgba(58, 54, 50, 0.05);
+    }
+
+    .setup-step::before {
+      content: '';
+      position: absolute;
+      left: -2.35rem;
+      top: 1.8rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      border: 3px solid var(--cream);
+      z-index: 2;
+    }
+
+    .setup-step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .setup-step h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+
+    .setup-step p {
+      font-size: 0.9rem;
+      color: var(--charcoal-muted);
+    }
+
+    .setup-step .time-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: rgba(212, 160, 74, 0.12);
+      color: var(--amber);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    /* ========== DRAWER ========== */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(58, 54, 50, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -500px;
+      width: 480px;
+      max-width: 90vw;
+      height: 100vh;
+      background: var(--cream);
+      z-index: 201;
+      overflow-y: auto;
+      padding: 2rem;
+      transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -10px 0 40px rgba(58, 54, 50, 0.1);
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(58, 54, 50, 0.1);
+      background: var(--warm-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--charcoal-muted);
+      transition: all 0.3s;
+    }
+
+    .drawer-close:hover {
+      background: var(--terracotta);
+      color: white;
+      border-color: var(--terracotta);
+    }
+
+    .drawer h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      padding-right: 3rem;
+    }
+
+    .drawer .section-label {
+      margin-bottom: 1.5rem;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.6);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--amber-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer p {
+      font-size: 0.85rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--terracotta);
+      margin: 2rem auto;
+      opacity: 0.4;
+    }
+
+    .footer-credit {
+      font-size: 0.75rem;
+      opacity: 0.4;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 2rem; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .cost-cards { grid-template-columns: 1fr; }
+      .pipeline::before { left: 18px; }
+      .pipeline-icon { width: 40px; height: 40px; font-size: 1rem; }
+      .section { padding: 4rem 1.25rem; }
+    }
+
+    /* ========== DOWNLOAD BTN ========== */
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(196, 112, 75, 0.3);
+    }
+
+    .download-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ========== PROGRESS BAR ========== */
+    .progress-bar-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 101;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracotta), var(--amber), var(--spring-green));
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Floating Leaves -->
+  <div class="leaf-container" id="leafContainer"></div>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Crystal <span>&</span> Shane</a>
+      <ul class="nav-links">
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#tasks">Tasks</a></li>
+        <li><a href="#costs">Costs</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#setup">Setup</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">AI-Powered Content Blueprint</div>
+      <h1>Your <em>Autonomous</em> Content Machine</h1>
+      <p class="hero-subtitle">A complete, step-by-step blueprint for building an AI-powered content engine that researches, scripts, generates, edits, posts, and nurtures leads — while you focus on running your business.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number">13</span>
+          <span class="hero-stat-label">Tools Mapped</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">7</span>
+          <span class="hero-stat-label">Skills to Build</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">~$63</span>
+          <span class="hero-stat-label">Monthly Cost</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">0</span>
+          <span class="hero-stat-label">Daily Hours Needed</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- Pipeline Overview -->
+  <section class="section section-white" id="pipeline">
+    <div class="section-inner">
+      <span class="section-label animate-on-scroll">The Pipeline</span>
+      <h2 class="section-title animate-on-scroll">End-to-End Content Flow</h2>
+      <p class="section-subtitle animate-on-scroll">From idea to posted content to booked call — every step mapped, most fully automated.</p>
+
+      <div class="pipeline">
+        <div class="pipeline-step animate-on-scroll stagger-1">
+          <div class="pipeline-icon terracotta">1</div>
+          <div class="pipeline-content">
+            <h3>Research Topics</h3>
+            <p>Claude researches trending topics in the fractional CFO/COO niche — market conditions, common pain points, best practices, seasonal themes. Pulls from web search, industry publications, and your custom knowledge base.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow animate-on-scroll">↓</div>
+
+        <div class="pipeline-step animate-on-scroll stagger-2">
+          <div class="pipeline-icon sage">2</div>
+          <div class="pipeline-content">
+            <h3>Write Scripts</h3>
+            <p>Generates 60-second scripts for Reels/TikTok and 5-10 minute scripts for YouTube — matched to Crystal's voice, tone, and expertise. Multiple variations per topic for A/B testing.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow animate-on-scroll">↓</div>
+
+        <div class="pipeline-step animate-on-scroll stagger-3">
+          <div class="pipeline-icon amber">3</div>
+          <div class="pipeline-content">
+            <h3>Generate Avatar Video</h3>
+            <p>Sends scripts to HeyGen via MCP (direct Claude integration). Crystal's trained avatar + cloned voice from ElevenLabs creates professional video content without her being on camera.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow animate-on-scroll">↓</div>
+
+        <div class="pipeline-step animate-on-scroll stagger-4">
+          <div class="pipeline-icon green">4</div>
+          <div class="pipeline-content">
+            <h3>Edit, Subtitle, Resize</h3>
+            <p>FFmpeg cuts clips, Whisper generates word-level subtitles, videos are resized to 9:16 (Reels/TikTok) and 16:9 (YouTube). All free, all automated, all running locally.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow animate-on-scroll">↓</div>
+
+        <div class="pipeline-step animate-on-scroll stagger-5">
+          <div class="pipeline-icon rose">5</div>
+          <div class="pipeline-content">
+            <h3>Post Everywhere</h3>
+            <p>Blotato API distributes to Instagram, Facebook, TikTok, YouTube, and more — one API call, all platforms. Captions written per-platform with relevant hashtags. Scheduled or posted immediately.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow animate-on-scroll">↓</div>
+
+        <div class="pipeline-step animate-on-scroll stagger-6">
+          <div class="pipeline-icon sky">6</div>
+          <div class="pipeline-content">
+            <h3>Capture Leads & Nurture</h3>
+            <p>ManyChat handles "comment WORD to get X" automation. DM nurture bot warms leads, answers FAQs, and books Cal.com calls. Crystal gets a Telegram notification when content goes live and when calls are booked.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Deep Dive -->
+  <section class="section section-cream" id="tools">
+    <div class="section-inner">
+      <span class="section-label animate-on-scroll">Tools & Integrations</span>
+      <h2 class="section-title animate-on-scroll">Every Tool, Fully Mapped</h2>
+      <p class="section-subtitle animate-on-scroll">Connection type, pricing, capabilities, and exactly how to get Claude hooked up to each one.</p>
+
+      <div class="accordion" id="toolAccordion">
+
+        <!-- HeyGen -->
+        <div class="accordion-item animate-on-scroll stagger-1">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--terracotta-light), var(--amber));">🎬</div>
+              <div>
+                <h3>HeyGen — AI Avatar Video Generation</h3>
+                <div class="subtitle">MCP Server &bull; Paid ($29+/mo) &bull; Full Claude Integration</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-mcp">MCP Server</span>
+                  <span class="badge badge-api">REST API</span>
+                  <span class="badge badge-paid">Paid Required</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>Creates AI avatar videos from text scripts. Train it once with Crystal's real footage, and it generates unlimited videos of her "speaking" any script you write — with her face, her mannerisms, her voice.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Connection Type</h4>
+                <table class="info-table">
+                  <tr><th>Method</th><th>Details</th></tr>
+                  <tr><td><strong>MCP Server (Primary)</strong></td><td>Official HeyGen Remote MCP Server. OAuth authentication — no API keys needed. Claude connects directly.</td></tr>
+                  <tr><td><strong>REST API (Alternative)</strong></td><td>Full API at <code>api.heygen.com</code>. Bearer token auth. All video generation endpoints available.</td></tr>
+                  <tr><td><strong>Claude Code Skills</strong></td><td>HeyGen publishes official Skills for Claude Code. Research → Script → Video in one prompt.</td></tr>
+                </table>
+              </div>
+              <div class="acc-section">
+                <h4>How to Get Connected</h4>
+                <ul>
+                  <li>Sign up at <strong>heygen.com</strong> — Creator plan ($29/mo) or higher</li>
+                  <li>Train your avatar: Upload 2-5 minutes of Crystal on camera (good lighting, clear audio, multiple angles)</li>
+                  <li>For MCP: Add the HeyGen MCP server URL to your Claude Code MCP config. OAuth flow handles auth automatically</li>
+                  <li>For API: Generate an API key in HeyGen dashboard → Settings → API. Store in <code>.env</code> file</li>
+                </ul>
+              </div>
+              <div class="acc-section">
+                <h4>Available MCP Tools</h4>
+                <div class="code-block">
+<span class="comment">// Tools available via HeyGen MCP Server</span>
+<span class="keyword">get_remaining_credits</span>  — Check credit balance
+<span class="keyword">get_voices</span>             — List available voices
+<span class="keyword">get_avatar_groups</span>      — List avatar collections
+<span class="keyword">get_avatars_in_group</span>   — Get specific avatars
+<span class="keyword">generate_avatar_video</span>  — Create video from script
+<span class="keyword">get_avatar_video_status</span> — Check generation progress
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Generate videos from scripts</p>
+                <p><span class="capability-tag cap-full">Full</span> Check credit balance</p>
+                <p><span class="capability-tag cap-full">Full</span> List and select avatars/voices</p>
+                <p><span class="capability-tag cap-full">Full</span> Poll video generation status</p>
+                <p><span class="capability-tag cap-full">Full</span> Download completed videos</p>
+                <p><span class="capability-tag cap-none">Manual</span> Avatar training (upload footage via web UI)</p>
+              </div>
+              <div class="acc-section">
+                <h4>Pricing</h4>
+                <table class="info-table">
+                  <tr><th>Plan</th><th>Cost</th><th>Credits</th><th>Notes</th></tr>
+                  <tr><td>Free</td><td>$0</td><td>3 videos/mo</td><td>Watermarked, no API</td></tr>
+                  <tr><td>Creator</td><td>$29/mo</td><td>15 credits</td><td>API access, custom avatars</td></tr>
+                  <tr><td>Business</td><td>$89/mo</td><td>30 credits</td><td>Avatar IV, priority rendering</td></tr>
+                </table>
+                <p style="margin-top:0.5rem;font-size:0.82rem;color:var(--charcoal-muted);">1 credit ≈ 1 minute of standard video. Avatar IV uses ~6 credits/minute.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ElevenLabs -->
+        <div class="accordion-item animate-on-scroll stagger-2">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--sage), var(--sage-dark));">🎙</div>
+              <div>
+                <h3>ElevenLabs — Voice Cloning</h3>
+                <div class="subtitle">REST API &bull; $5/mo minimum &bull; Voice clone for avatar</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-api">REST API</span>
+                  <span class="badge badge-paid">Paid for Cloning</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>Clones Crystal's voice from a short recording sample. The cloned voice can be used inside HeyGen for avatar videos, or standalone for voiceovers, podcasts, and audio content.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Connection Type</h4>
+                <table class="info-table">
+                  <tr><th>Method</th><th>Details</th></tr>
+                  <tr><td><strong>REST API</strong></td><td>Full API at <code>api.elevenlabs.io</code>. API key auth (xi-api-key header).</td></tr>
+                  <tr><td><strong>Python SDK</strong></td><td><code>pip install elevenlabs</code> — official Python package.</td></tr>
+                </table>
+              </div>
+              <div class="acc-section">
+                <h4>How to Get Connected</h4>
+                <ul>
+                  <li>Sign up at <strong>elevenlabs.io</strong> — Starter plan ($5/mo) gets voice cloning</li>
+                  <li>Record Crystal reading a provided script (10-15 minutes of clear audio)</li>
+                  <li>Upload via web UI or API to create the cloned voice</li>
+                  <li>Get API key: Profile → API Keys → Generate. Store in <code>.env</code></li>
+                  <li>Claude uses the cloned voice ID in all subsequent TTS requests</li>
+                </ul>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Generate speech from any text using cloned voice</p>
+                <p><span class="capability-tag cap-full">Full</span> List available voices and settings</p>
+                <p><span class="capability-tag cap-full">Full</span> Adjust voice settings (stability, similarity, style)</p>
+                <p><span class="capability-tag cap-full">Full</span> Download audio files</p>
+                <p><span class="capability-tag cap-none">Manual</span> Initial voice clone upload (web UI recommended)</p>
+              </div>
+              <div class="acc-section">
+                <h4>Pricing</h4>
+                <table class="info-table">
+                  <tr><th>Plan</th><th>Cost</th><th>Credits</th><th>Cloning</th></tr>
+                  <tr><td>Free</td><td>$0</td><td>10K chars/mo (~10 min)</td><td>No cloning</td></tr>
+                  <tr><td>Starter</td><td>$5/mo</td><td>30K chars/mo</td><td>Instant cloning</td></tr>
+                  <tr><td>Creator</td><td>$11/mo</td><td>100K chars/mo</td><td>Pro cloning (192kbps)</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blotato -->
+        <div class="accordion-item animate-on-scroll stagger-3">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--amber), var(--amber-light));">📱</div>
+              <div>
+                <h3>Blotato — Multi-Platform Posting</h3>
+                <div class="subtitle">REST API &bull; $29/mo &bull; One API, All Platforms</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-api">REST API</span>
+                  <span class="badge badge-webhook">Webhook</span>
+                  <span class="badge badge-paid">$29/mo</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>The single most important tool in this pipeline. One API call posts to Instagram, Facebook, TikTok, YouTube, Twitter/X, LinkedIn, Threads, Pinterest, and Bluesky. Handles video uploads, captions, scheduling — everything.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Connection Type</h4>
+                <table class="info-table">
+                  <tr><th>Method</th><th>Details</th></tr>
+                  <tr><td><strong>REST API</strong></td><td>POST to <code>/v2/posts</code>. API key auth (Bearer token). Pass video URL + caption, it handles the rest.</td></tr>
+                  <tr><td><strong>n8n Integration</strong></td><td>Official n8n node available. Can trigger from workflow automations.</td></tr>
+                  <tr><td><strong>Webhook</strong></td><td>Webhook callbacks for post status (success/failure notifications).</td></tr>
+                </table>
+              </div>
+              <div class="acc-section">
+                <h4>How to Get Connected</h4>
+                <ul>
+                  <li>Sign up at <strong>blotato.com</strong> — Starter plan ($29/mo) includes API access</li>
+                  <li>Connect social accounts: Crystal logs into each platform via Blotato's OAuth flow (one-time)</li>
+                  <li>Generate API key: Settings → API Keys. Store in <code>.env</code></li>
+                  <li>Claude sends POST requests with video URL + caption + platform targets</li>
+                </ul>
+              </div>
+              <div class="acc-section">
+                <h4>Example API Call</h4>
+                <div class="code-block">
+<span class="comment"># Post a Reel to Instagram + TikTok + YouTube</span>
+<span class="keyword">POST</span> <span class="url">https://api.blotato.com/v2/posts</span>
+{
+  <span class="string">"platforms"</span>: [<span class="string">"instagram"</span>, <span class="string">"tiktok"</span>, <span class="string">"youtube"</span>],
+  <span class="string">"mediaUrls"</span>: [<span class="string">"https://storage.example.com/video.mp4"</span>],
+  <span class="string">"text"</span>: <span class="string">"Your caption here #fractionalCFO"</span>,
+  <span class="string">"publishAt"</span>: <span class="string">"2026-03-19T09:00:00Z"</span>
+}
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Post videos/images to all connected platforms</p>
+                <p><span class="capability-tag cap-full">Full</span> Schedule posts for future dates</p>
+                <p><span class="capability-tag cap-full">Full</span> Write platform-specific captions</p>
+                <p><span class="capability-tag cap-full">Full</span> Upload media via URL (no local file needed)</p>
+                <p><span class="capability-tag cap-none">Manual</span> Connect social accounts (one-time OAuth by Crystal)</p>
+              </div>
+              <div class="acc-section">
+                <h4>Supported Platforms</h4>
+                <p>Instagram, Facebook, TikTok, YouTube, Twitter/X, LinkedIn, Threads, Pinterest, Bluesky</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ManyChat -->
+        <div class="accordion-item animate-on-scroll stagger-4">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--spring-green), var(--sage));">💬</div>
+              <div>
+                <h3>ManyChat — Comment Automation & DM Nurture</h3>
+                <div class="subtitle">Web UI + API &bull; Free (1,000 contacts) &bull; Official Meta Partner</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-api">REST API</span>
+                  <span class="badge badge-manual">UI Setup Required</span>
+                  <span class="badge badge-free">Free Tier</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>The lead capture and nurture layer. When someone comments a keyword on Crystal's post (e.g., "CFO"), ManyChat automatically DMs them a lead magnet, freebie, or offer. Then a nurture sequence warms them up and books a Cal.com call. Official Meta partner — will NOT get your account banned.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Connection Type</h4>
+                <table class="info-table">
+                  <tr><th>Method</th><th>Details</th></tr>
+                  <tr><td><strong>Web UI (Primary)</strong></td><td>Flow builder is visual drag-and-drop. Claude designs the logic, human clicks through to build.</td></tr>
+                  <tr><td><strong>REST API</strong></td><td>API available for subscriber management, sending messages, triggering flows.</td></tr>
+                  <tr><td><strong>Webhook</strong></td><td>Can trigger external webhooks when events occur (new subscriber, flow completed, etc.)</td></tr>
+                </table>
+              </div>
+              <div class="acc-section">
+                <h4>How to Get Connected</h4>
+                <ul>
+                  <li>Sign up at <strong>manychat.com</strong> — free up to 1,000 contacts</li>
+                  <li>Connect Instagram Business account (Crystal logs in, authorizes ManyChat)</li>
+                  <li>Build automation flows in the visual editor (Claude provides the exact flow logic)</li>
+                  <li>Set up keyword triggers: "CFO" → send lead magnet, "FREE" → send freebie, etc.</li>
+                  <li>API key: Settings → API → Generate token</li>
+                </ul>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Design complete flow logic and sequences</p>
+                <p><span class="capability-tag cap-full">Full</span> Write all DM copy and nurture messages</p>
+                <p><span class="capability-tag cap-partial">Partial</span> Trigger flows and send messages via API</p>
+                <p><span class="capability-tag cap-partial">Partial</span> Manage subscribers via API</p>
+                <p><span class="capability-tag cap-none">Manual</span> Build flows in visual editor (human clicks)</p>
+                <p><span class="capability-tag cap-none">Manual</span> Connect Instagram account (one-time OAuth)</p>
+              </div>
+              <div class="acc-section">
+                <h4>Pricing</h4>
+                <table class="info-table">
+                  <tr><th>Plan</th><th>Cost</th><th>Contacts</th><th>Features</th></tr>
+                  <tr><td>Free</td><td>$0</td><td>1,000</td><td>Full IG/FB/WhatsApp/SMS/Email access</td></tr>
+                  <tr><td>Pro (500)</td><td>$15/mo</td><td>500</td><td>Advanced automations, analytics</td></tr>
+                  <tr><td>Pro (5K)</td><td>$65/mo</td><td>5,000</td><td>Everything + priority support</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FFmpeg -->
+        <div class="accordion-item animate-on-scroll stagger-5">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--sky), var(--lavender));">🎬</div>
+              <div>
+                <h3>FFmpeg — Video Editing & Processing</h3>
+                <div class="subtitle">CLI Tool &bull; 100% Free &bull; Full Claude Control</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-free">100% Free</span>
+                  <span class="badge badge-api">CLI / Bash</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>The Swiss Army knife of video processing. Cuts clips, resizes for different platforms, burns in subtitles, adjusts quality, merges audio/video — all from the command line. Claude runs FFmpeg commands directly.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Key Commands Claude Uses</h4>
+                <div class="code-block">
+<span class="comment"># Cut a 60-second clip</span>
+ffmpeg -i input.mp4 -ss 00:00:30 -to 00:01:30 -c copy clip.mp4
+
+<span class="comment"># Resize to vertical (Reels/TikTok 9:16)</span>
+ffmpeg -i input.mp4 -vf <span class="string">"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"</span> vertical.mp4
+
+<span class="comment"># Burn subtitles into video</span>
+ffmpeg -i input.mp4 -vf <span class="string">"subtitles=subs.srt:force_style='FontSize=24,PrimaryColour=&Hffffff'"</span> subtitled.mp4
+
+<span class="comment"># All-in-one: cut + resize + subtitle</span>
+ffmpeg -i input.mp4 -ss 00:01:00 -to 00:02:00 \
+  -vf <span class="string">"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=subs.srt"</span> \
+  final_reel.mp4
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>How to Install</h4>
+                <div class="code-block">
+<span class="comment"># macOS</span>
+brew install ffmpeg
+
+<span class="comment"># Verify</span>
+ffmpeg -version
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Cut clips to any length with frame-accurate timing</p>
+                <p><span class="capability-tag cap-full">Full</span> Resize/crop to any aspect ratio (9:16, 16:9, 1:1)</p>
+                <p><span class="capability-tag cap-full">Full</span> Burn subtitles with custom styling</p>
+                <p><span class="capability-tag cap-full">Full</span> Merge audio and video tracks</p>
+                <p><span class="capability-tag cap-full">Full</span> Batch process multiple videos</p>
+                <p><span class="capability-tag cap-full">Full</span> Adjust quality, bitrate, codec settings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Whisper -->
+        <div class="accordion-item animate-on-scroll stagger-6">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--blush), var(--rose));">📝</div>
+              <div>
+                <h3>OpenAI Whisper — Subtitle Generation</h3>
+                <div class="subtitle">Local + API &bull; Free (local) / $0.006/min (API) &bull; Full Claude Control</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-free">Free (Local)</span>
+                  <span class="badge badge-api">Python / API</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>Transcribes audio/video to text with word-level timestamps. Generates .srt subtitle files that FFmpeg burns into videos. Supports 99+ languages.</p>
+              </div>
+              <div class="acc-section">
+                <h4>How to Install & Use</h4>
+                <div class="code-block">
+<span class="comment"># Install locally (free)</span>
+pip install openai-whisper
+
+<span class="comment"># Generate subtitles</span>
+whisper video.mp4 --model base --output_format srt
+
+<span class="comment"># Or via OpenAI API ($0.006/min)</span>
+curl <span class="url">https://api.openai.com/v1/audio/transcriptions</span> \
+  -H <span class="string">"Authorization: Bearer $OPENAI_API_KEY"</span> \
+  -F file=@video.mp4 -F model=whisper-1 -F response_format=srt
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Run Whisper locally or via API</p>
+                <p><span class="capability-tag cap-full">Full</span> Generate .srt subtitle files</p>
+                <p><span class="capability-tag cap-full">Full</span> Post-process subtitles (timing adjustments, formatting)</p>
+                <p><span class="capability-tag cap-full">Full</span> Chain with FFmpeg for complete subtitle pipeline</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- n8n -->
+        <div class="accordion-item animate-on-scroll">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--lavender), var(--sky));">⚡</div>
+              <div>
+                <h3>n8n — Workflow Orchestration</h3>
+                <div class="subtitle">Self-Hosted &bull; 100% Free &bull; 490+ Social Media Templates</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-free">Free (Self-Hosted)</span>
+                  <span class="badge badge-api">REST API</span>
+                  <span class="badge badge-webhook">Webhook</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>The orchestration brain. Connects everything together with visual workflows. Cron triggers run daily content pipelines, webhooks receive events, API calls chain tools together. 490+ pre-built social media workflow templates.</p>
+              </div>
+              <div class="acc-section">
+                <h4>How to Set Up</h4>
+                <ul>
+                  <li><strong>Self-hosted (free):</strong> Deploy on a $5/mo VPS with Docker. Full functionality, unlimited workflows</li>
+                  <li><strong>Cloud ($24+/mo):</strong> Managed hosting, no server maintenance</li>
+                  <li>Claude can build n8n workflows programmatically via the REST API or by writing JSON workflow files</li>
+                  <li>Pre-built templates exist for multi-platform posting, content scheduling, and AI video generation</li>
+                </ul>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Create and deploy n8n workflows via API</p>
+                <p><span class="capability-tag cap-full">Full</span> Trigger workflows via webhook</p>
+                <p><span class="capability-tag cap-full">Full</span> Monitor workflow execution</p>
+                <p><span class="capability-tag cap-full">Full</span> Install and configure community nodes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cal.com -->
+        <div class="accordion-item animate-on-scroll">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--terracotta), var(--rose));">📅</div>
+              <div>
+                <h3>Cal.com — Calendar Booking</h3>
+                <div class="subtitle">REST API &bull; Free Tier &bull; Open Source</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-free">Free Tier</span>
+                  <span class="badge badge-api">REST API</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>Booking page where warmed-up leads schedule calls with Crystal. The DM nurture bot links directly here. Free, open source, self-hostable, full API.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Claude's Capabilities</h4>
+                <p><span class="capability-tag cap-full">Full</span> Generate shareable booking links</p>
+                <p><span class="capability-tag cap-full">Full</span> Check availability</p>
+                <p><span class="capability-tag cap-full">Full</span> Receive webhook notifications when calls are booked</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram/Facebook/TikTok/YouTube Direct APIs -->
+        <div class="accordion-item animate-on-scroll">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--sage-light), var(--spring-green));">🌐</div>
+              <div>
+                <h3>Direct Platform APIs — Instagram, Facebook, TikTok, YouTube</h3>
+                <div class="subtitle">Free APIs &bull; Complex Setup &bull; Blotato Recommended Instead</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <h4>Why Blotato Is Better</h4>
+                <p>Each platform has its own API with its own auth flow, rate limits, review process, and quirks. Blotato wraps all of them into one call. Unless you have a specific reason to go direct, use Blotato and save weeks of integration work.</p>
+              </div>
+              <div class="acc-section">
+                <h4>Direct API Summary (If You Want Full Control)</h4>
+                <table class="info-table">
+                  <tr><th>Platform</th><th>API</th><th>Reels/Shorts</th><th>Free</th><th>Gotcha</th></tr>
+                  <tr><td>Instagram</td><td>Meta Graph API</td><td>Yes (up to 90s)</td><td>Yes</td><td>Business account required, Meta app review</td></tr>
+                  <tr><td>Facebook</td><td>Meta Graph API</td><td>Yes</td><td>Yes</td><td>Same auth as Instagram</td></tr>
+                  <tr><td>TikTok</td><td>Content Posting API</td><td>Yes</td><td>Yes</td><td>Audit required or posts are private-only</td></tr>
+                  <tr><td>YouTube</td><td>Data API v3</td><td>Yes (Shorts auto-detected)</td><td>Yes (10K units/day)</td><td>~6 uploads/day limit, OAuth required</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telegram Notifications -->
+        <div class="accordion-item animate-on-scroll">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <div class="accordion-trigger-left">
+              <div class="accordion-trigger-icon" style="background: linear-gradient(135deg, var(--amber-light), var(--amber));">🔔</div>
+              <div>
+                <h3>Telegram Bot — Notifications</h3>
+                <div class="subtitle">Bot API &bull; 100% Free &bull; Instant Alerts</div>
+              </div>
+            </div>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <div class="acc-section">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <span class="badge badge-free">100% Free</span>
+                  <span class="badge badge-api">Bot API</span>
+                </div>
+              </div>
+              <div class="acc-section">
+                <h4>What It Does</h4>
+                <p>Sends Crystal instant notifications when content posts, when leads engage, when calls are booked. Free, reliable, instant delivery to her phone.</p>
+              </div>
+              <div class="acc-section">
+                <h4>How to Set Up</h4>
+                <ul>
+                  <li>Message @BotFather on Telegram → create new bot → get token</li>
+                  <li>Crystal starts a chat with the bot → get her chat ID</li>
+                  <li>Claude sends notifications via one simple API call</li>
+                </ul>
+              </div>
+              <div class="acc-section">
+                <h4>Example</h4>
+                <div class="code-block">
+<span class="comment"># Send notification</span>
+curl -X POST <span class="url">https://api.telegram.org/botTOKEN/sendMessage</span> \
+  -d chat_id=<span class="string">CRYSTAL_ID</span> \
+  -d text=<span class="string">"Content posted: '5 Signs You Need a Fractional CFO' — IG, TikTok, YouTube"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Task Segmentation -->
+  <section class="section section-blush" id="tasks">
+    <div class="section-inner">
+      <span class="section-label animate-on-scroll">Task Segmentation</span>
+      <h2 class="section-title animate-on-scroll">What Humans Do vs. What AI Handles</h2>
+      <p class="section-subtitle animate-on-scroll">Maximize AI automation, minimize human touchpoints. Here's exactly where the lines are drawn.</p>
+
+      <!-- Human Necessary -->
+      <div class="task-category animate-on-scroll">
+        <div class="task-category-header">
+          <div class="task-category-dot dot-red"></div>
+          <h3>Human Necessary — Crystal Must Do These (One-Time)</h3>
+        </div>
+        <div class="task-list">
+          <div class="task-item">
+            <div class="task-check check-human">👤</div>
+            <div class="task-item-text">
+              <h4>Record Avatar Training Video</h4>
+              <p>2-5 minutes on camera, good lighting, clear speech, multiple angles. HeyGen needs real footage to train the AI avatar. <strong>~30 minutes total.</strong></p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-human">👤</div>
+            <div class="task-item-text">
+              <h4>Record Voice Samples for Cloning</h4>
+              <p>Read a provided script for 10-15 minutes. ElevenLabs uses this to clone her voice. Clean audio, quiet room. <strong>~15 minutes.</strong></p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-human">👤</div>
+            <div class="task-item-text">
+              <h4>Switch Instagram to Business Account</h4>
+              <p>Required for API posting. Settings → Account → Switch to Professional. <strong>~2 minutes.</strong></p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-human">👤</div>
+            <div class="task-item-text">
+              <h4>Connect Social Accounts (OAuth)</h4>
+              <p>Log into each platform through Blotato and ManyChat to authorize access. One-time per platform. <strong>~15 minutes.</strong></p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-human">👤</div>
+            <div class="task-item-text">
+              <h4>Brain Dump Expertise & Positioning</h4>
+              <p>30-minute conversation with Claude about her CFO/COO services, ideal client profile, common problems she solves, and brand voice. This becomes the knowledge base. <strong>~30 minutes.</strong></p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-human">👤</div>
+            <div class="task-item-text">
+              <h4>Review First Content Batch</h4>
+              <p>Look at the first 3-5 posts before full automation kicks in. Quality check on avatar, voice, messaging. <strong>~30 minutes.</strong></p>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.9rem;color:var(--charcoal-muted);font-weight:500;">Total one-time investment: <strong>~2-3 hours</strong></p>
+      </div>
+
+      <!-- Human Optional -->
+      <div class="task-category animate-on-scroll">
+        <div class="task-category-header">
+          <div class="task-category-dot dot-amber"></div>
+          <h3>Human Optional — Crystal CAN Do These, But AI Handles Them</h3>
+        </div>
+        <div class="task-list">
+          <div class="task-item">
+            <div class="task-check check-optional">⚡</div>
+            <div class="task-item-text">
+              <h4>Review Posts Before They Go Live</h4>
+              <p>Claude generates + schedules automatically. Crystal can review if she wants, but content posts on schedule regardless.</p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-optional">⚡</div>
+            <div class="task-item-text">
+              <h4>Write Video Scripts</h4>
+              <p>Claude researches her niche and writes scripts. Crystal can edit/approve or let them run.</p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-optional">⚡</div>
+            <div class="task-item-text">
+              <h4>Choose Which Clips to Post</h4>
+              <p>Claude analyzes video content, picks best segments, cuts them automatically.</p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-optional">⚡</div>
+            <div class="task-item-text">
+              <h4>Respond to DM Leads</h4>
+              <p>ManyChat handles initial nurture and warm-up. Crystal jumps in only for high-value conversations.</p>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-check check-optional">⚡</div>
+            <div class="task-item-text">
+              <h4>Set Up ManyChat Flows</h4>
+              <p>Claude designs the complete flow logic. Crystal (or builder) clicks through the visual editor to build it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Handles 100% -->
+      <div class="task-category animate-on-scroll">
+        <div class="task-category-header">
+          <div class="task-category-dot dot-green"></div>
+          <h3>Fully Automated — AI Handles 100%, Crystal Never Touches</h3>
+        </div>
+        <div class="task-list">
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Research Trending Topics</h4><p>Claude web search + niche analysis</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Generate Video Scripts</h4><p>60-second and 5-minute scripts from knowledge base</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Generate Avatar Videos</h4><p>Claude → HeyGen MCP (script in, video out)</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Add Subtitles</h4><p>Whisper transcribes → FFmpeg burns in styled captions</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Resize for Each Platform</h4><p>FFmpeg: 9:16 for Reels/TikTok, 16:9 for YouTube</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Cut Long Videos into Clips</h4><p>Claude + FFmpeg identify and extract best moments</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Post to All Platforms</h4><p>Blotato API: one call, every platform</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Write Platform-Specific Captions</h4><p>Claude writes tailored copy + hashtags per platform</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Schedule Daily/Weekly Posts</h4><p>n8n cron triggers or Blotato scheduling</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Send Notifications</h4><p>Telegram alert when content goes live</p></div></div>
+          <div class="task-item"><div class="task-check check-ai">🤖</div><div class="task-item-text"><h4>Track What's Been Posted</h4><p>Logged to database/spreadsheet automatically</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost Breakdown -->
+  <section class="section section-white" id="costs">
+    <div class="section-inner">
+      <span class="section-label animate-on-scroll">Investment</span>
+      <h2 class="section-title animate-on-scroll">What It Actually Costs</h2>
+      <p class="section-subtitle animate-on-scroll">Two tiers: minimum viable to get started, and recommended for scaling.</p>
+
+      <div class="cost-cards">
+        <div class="cost-card animate-on-scroll stagger-1">
+          <div class="cost-card-label">Free Tools (Always Included)</div>
+          <div class="cost-card-price">$0</div>
+          <div class="cost-card-period">forever</div>
+          <ul>
+            <li>FFmpeg — video editing & processing</li>
+            <li>OpenAI Whisper (local) — subtitle generation</li>
+            <li>n8n (self-hosted) — workflow orchestration</li>
+            <li>ManyChat free tier — 1,000 contacts</li>
+            <li>Cal.com free tier — booking page</li>
+            <li>Telegram Bot API — notifications</li>
+            <li>Instagram/Facebook/YouTube APIs — posting</li>
+            <li>Claude Code — the brain that runs it all</li>
+          </ul>
+        </div>
+
+        <div class="cost-card featured animate-on-scroll stagger-2">
+          <div class="cost-card-label">Minimum Viable</div>
+          <div class="cost-card-price">$63</div>
+          <div class="cost-card-period">per month</div>
+          <ul>
+            <li>HeyGen Creator — $29/mo (avatar videos + API)</li>
+            <li>ElevenLabs Starter — $5/mo (voice cloning)</li>
+            <li>Blotato Starter — $29/mo (multi-platform posting)</li>
+            <li>Plus everything in Free tier</li>
+            <li>Daily content posting across all platforms</li>
+            <li>Full automation pipeline operational</li>
+          </ul>
+        </div>
+
+        <div class="cost-card animate-on-scroll stagger-3">
+          <div class="cost-card-label">Recommended (Scale)</div>
+          <div class="cost-card-price">$212</div>
+          <div class="cost-card-period">per month</div>
+          <ul>
+            <li>HeyGen Business — $89/mo (more credits, Avatar IV)</li>
+            <li>ElevenLabs Creator — $11/mo (better voice quality)</li>
+            <li>Blotato Creator — $97/mo (more AI credits)</li>
+            <li>ManyChat Pro — $15/mo (more contacts as leads grow)</li>
+            <li>Plus everything in Free tier</li>
+            <li>Higher volume, better quality, priority support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills to Build -->
+  <section class="section section-sage" id="skills">
+    <div class="section-inner">
+      <span class="section-label animate-on-scroll">Build Guide</span>
+      <h2 class="section-title animate-on-scroll">Skills to Build</h2>
+      <p class="section-subtitle animate-on-scroll">Seven Claude Code skills that power the entire pipeline. Each one is a reusable command you invoke with a slash.</p>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/content-research</span>
+        </div>
+        <p class="skill-desc">Research trending topics in Crystal's niche. Scans industry publications, competitor content, and seasonal themes. Outputs 5-10 script ideas ranked by relevance and engagement potential.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"research topics"</span>
+          <span class="skill-trigger-tag">"find content ideas"</span>
+          <span class="skill-trigger-tag">"what should I post about"</span>
+          <span class="skill-trigger-tag">"trending in CFO space"</span>
+        </div>
+        <div class="acc-section">
+          <h4>Tools Used</h4>
+          <p>Web Search, Knowledge Base (Crystal's expertise docs), Claude analysis</p>
+        </div>
+      </div>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/script-writer</span>
+        </div>
+        <p class="skill-desc">Takes a topic + Crystal's knowledge base and outputs a 60-second Reel script AND a 5-10 minute YouTube script. Matches her voice, tone, and expertise level. Includes hooks, CTAs, and engagement triggers.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"write a script about"</span>
+          <span class="skill-trigger-tag">"generate video script"</span>
+          <span class="skill-trigger-tag">"create content for"</span>
+        </div>
+      </div>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/generate-video</span>
+        </div>
+        <p class="skill-desc">Sends a script to HeyGen via MCP, generates avatar video using Crystal's trained avatar and cloned voice, downloads the result. One command: script in, video out.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"generate video"</span>
+          <span class="skill-trigger-tag">"create avatar video"</span>
+          <span class="skill-trigger-tag">"make the video"</span>
+        </div>
+        <div class="acc-section">
+          <h4>Tools Used</h4>
+          <p>HeyGen MCP Server, ElevenLabs API (if custom voice needed outside HeyGen)</p>
+        </div>
+      </div>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/process-video</span>
+        </div>
+        <p class="skill-desc">Takes raw HeyGen video output. Generates subtitles via Whisper, burns them in with FFmpeg, resizes to 9:16 (Reels/TikTok) and 16:9 (YouTube), cuts 60-second clips from longer videos.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"process the video"</span>
+          <span class="skill-trigger-tag">"add subtitles"</span>
+          <span class="skill-trigger-tag">"resize for reels"</span>
+          <span class="skill-trigger-tag">"cut clips"</span>
+        </div>
+        <div class="acc-section">
+          <h4>Tools Used</h4>
+          <p>FFmpeg (free), Whisper (free/local), Bash</p>
+        </div>
+      </div>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/post-content</span>
+        </div>
+        <p class="skill-desc">Uploads processed videos to Blotato, writes platform-specific captions with hashtags, posts to Instagram + TikTok + Facebook + YouTube. Can schedule for future or post immediately.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"post this"</span>
+          <span class="skill-trigger-tag">"publish content"</span>
+          <span class="skill-trigger-tag">"schedule post"</span>
+          <span class="skill-trigger-tag">"post everywhere"</span>
+        </div>
+        <div class="acc-section">
+          <h4>Tools Used</h4>
+          <p>Blotato REST API, Claude (caption writing)</p>
+        </div>
+      </div>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/content-pipeline</span>
+        </div>
+        <p class="skill-desc">The "one button" skill. Chains everything: research → script → generate video → process → post → notify. Run it daily via cron and the entire content machine operates autonomously.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"run the pipeline"</span>
+          <span class="skill-trigger-tag">"daily content"</span>
+          <span class="skill-trigger-tag">"content machine go"</span>
+          <span class="skill-trigger-tag">"automated posting"</span>
+        </div>
+        <div class="acc-section">
+          <h4>Tools Used</h4>
+          <p>All of the above, chained together. Can run as scheduled task via cron.</p>
+        </div>
+      </div>
+
+      <div class="skill-card animate-on-scroll">
+        <div class="skill-header">
+          <span class="skill-cmd">/notify-crystal</span>
+        </div>
+        <p class="skill-desc">Sends a Telegram notification to Crystal when content posts, when leads engage, or when calls are booked. Simple, instant, free.</p>
+        <div class="skill-triggers">
+          <span class="skill-trigger-tag">"notify crystal"</span>
+          <span class="skill-trigger-tag">"send alert"</span>
+          <span class="skill-trigger-tag">"let her know"</span>
+        </div>
+        <div class="acc-section">
+          <h4>Tools Used</h4>
+          <p>Telegram Bot API (free)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup Guide -->
+  <section class="section section-cream" id="setup">
+    <div class="section-inner">
+      <span class="section-label animate-on-scroll">Step-by-Step</span>
+      <h2 class="section-title animate-on-scroll">Crystal's Setup Guide</h2>
+      <p class="section-subtitle animate-on-scroll">Everything Crystal needs to do, in order. Total time: 2-3 hours. After this, the system runs on its own.</p>
+
+      <div class="setup-timeline">
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 1</div>
+          <h3>Record Avatar Training Video</h3>
+          <p>Set up good lighting (natural light or ring light). Record 2-5 minutes of yourself speaking naturally on camera. Multiple angles if possible. Upload to HeyGen for avatar training. HeyGen processes this in 24-48 hours.</p>
+          <span class="time-badge">30 minutes</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 2</div>
+          <h3>Record Voice Samples</h3>
+          <p>Read the ElevenLabs-provided script in a quiet room. 10-15 minutes of clear audio. Upload to ElevenLabs. Voice clone is ready in minutes.</p>
+          <span class="time-badge">15 minutes</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 3</div>
+          <h3>Brain Dump Session with AI</h3>
+          <p>Have a 30-minute conversation with Claude about: your fractional CFO/COO services, ideal client profile, common problems you solve, your unique approach, competitors, and brand voice. This becomes the content knowledge base.</p>
+          <span class="time-badge">30 minutes</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 4</div>
+          <h3>Account Setup & Connections</h3>
+          <p>Switch Instagram to Business account (2 min). Sign up for HeyGen Creator ($29/mo), ElevenLabs Starter ($5/mo), Blotato Starter ($29/mo). Connect all social accounts through Blotato OAuth. Set up ManyChat free account and connect Instagram.</p>
+          <span class="time-badge">20 minutes</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 5</div>
+          <h3>Build Skills & Pipeline</h3>
+          <p>Working with your AI builder: install Claude Code skills (/content-research, /script-writer, /generate-video, /process-video, /post-content, /content-pipeline, /notify-crystal). Configure API keys. Test each skill individually. Wire up the full pipeline.</p>
+          <span class="time-badge">1-2 hours (with builder)</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 6</div>
+          <h3>Set Up ManyChat Flows</h3>
+          <p>Build keyword triggers: "CFO" → send lead magnet, "FREE" → send freebie, "BOOK" → send Cal.com link. Set up DM nurture sequence (3-5 messages over 48 hours) that warms leads to a booking. Claude provides all the copy.</p>
+          <span class="time-badge">30 minutes</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number">Step 7</div>
+          <h3>Review First Batch & Go Live</h3>
+          <p>Run /content-pipeline for the first time. Review the 3-5 pieces of content it generates. Check avatar quality, voice accuracy, messaging alignment. Approve and let it post. Set up daily cron schedule.</p>
+          <span class="time-badge">30 minutes</span>
+        </div>
+
+        <div class="setup-step animate-on-scroll">
+          <div class="setup-step-number" style="color: var(--spring-green);">Done</div>
+          <h3>The Machine Runs</h3>
+          <p>From here, the system operates autonomously. Daily content researched, scripted, generated, processed, and posted. Comment automation captures leads. DM bot nurtures them. Crystal gets Telegram notifications. Zero daily time required.</p>
+          <span class="time-badge" style="background: rgba(122, 174, 110, 0.15); color: var(--spring-green);">0 hours/day ongoing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Footer -->
+  <section class="section section-white" style="text-align:center; padding-bottom: 4rem;">
+    <div class="section-inner">
+      <div class="animate-on-scroll">
+        <span class="section-label">Ready to Build?</span>
+        <h2 class="section-title" style="max-width:700px;margin:0 auto 1rem;">Your content machine is <em style="color:var(--terracotta);font-style:italic;">2-3 hours</em> away from running on its own.</h2>
+        <p class="section-subtitle" style="margin:0 auto 2rem;">Every tool mapped. Every skill specced. Every step documented. Let's build it.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Crystal & Shane</div>
+    <p>AI Content Machine Blueprint — Built with the AIOS Pattern</p>
+    <div class="footer-divider"></div>
+    <p class="footer-credit">Crafted by Mike Davis &bull; AIOS Blueprint &bull; 2026</p>
+  </footer>
+
+  <!-- Drawer (for tool deep dives) -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+    <div id="drawerContent"></div>
+  </div>
+
+  <script>
+    // ========== SCROLL ANIMATIONS ==========
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right, .animate-scale').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ========== NAV SCROLL EFFECT ==========
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // ========== PROGRESS BAR ==========
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      progressBar.style.width = progress + '%';
+    });
+
+    // ========== ACCORDION ==========
+    function toggleAccordion(trigger) {
+      const item = trigger.closest('.accordion-item');
+      const wasOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.accordion-item').forEach(i => {
+        i.classList.remove('open');
+      });
+
+      // Toggle clicked
+      if (!wasOpen) {
+        item.classList.add('open');
+        // Smooth scroll into view
+        setTimeout(() => {
+          item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+    }
+
+    // ========== DRAWER ==========
+    function openDrawer(title, content) {
+      document.getElementById('drawerContent').innerHTML = `
+        <h2>${title}</h2>
+        ${content}
+      `;
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close drawer on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // ========== FLOATING LEAVES ==========
+    const leafContainer = document.getElementById('leafContainer');
+    const leaves = ['🍂', '🍃', '🌿', '🌸', '🍁'];
+
+    function createLeaf() {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+      leaf.style.left = Math.random() * 100 + '%';
+      leaf.style.animationDuration = (15 + Math.random() * 20) + 's';
+      leaf.style.animationDelay = Math.random() * 5 + 's';
+      leaf.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
+      leafContainer.appendChild(leaf);
+
+      // Remove after animation
+      setTimeout(() => {
+        leaf.remove();
+      }, 40000);
+    }
+
+    // Create leaves periodically
+    setInterval(createLeaf, 4000);
+    // Initial batch
+    for (let i = 0; i < 5; i++) {
+      setTimeout(createLeaf, i * 800);
+    }
+
+    // ========== SMOOTH SCROLL FOR NAV ==========
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
